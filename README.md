@@ -1,3 +1,36 @@
+> [!WARNING]
+> **Ce dépôt n'est plus maintenu.** Le SDK PHP SPORTYpay est désormais publié sous le nom `sportypay/php-sdk`, depuis [github.com/sportyneo-hq/sportypay-php-sdk](https://github.com/sportyneo-hq/sportypay-php-sdk). Ce dépôt reste disponible en lecture : vos installations actuelles continuent de fonctionner, mais elles ne recevront plus aucune mise à jour ni correctif.
+
+## Migrer vers `sportypay/php-sdk`
+
+1. Retirez l'ancien paquet et son dépôt :
+
+   ```bash
+   composer remove sportyneo/php-sdk
+   composer config --unset repositories.sportyneo-php-client
+   ```
+
+   Si le dépôt porte un autre nom dans votre `composer.json`, supprimez à la main l'entrée qui pointe vers `github.com/sportyneo/sportyneo-php-client`.
+
+2. Installez le nouveau paquet :
+
+   ```bash
+   composer config repositories.sportypay-php-sdk vcs https://github.com/sportyneo-hq/sportypay-php-sdk
+   composer require sportypay/php-sdk:dev-main
+   ```
+
+3. Dans votre code, remplacez l'espace de noms `Sportyneo\SDK` par `Sportypay\SDK` :
+
+   ```php
+   // Avant
+   use Sportyneo\SDK\Client\Client;
+   // Après
+   use Sportypay\SDK\Client\Client;
+   ```
+
+   Les classes, méthodes et paramètres sont inchangés.
+
+
 # SPORTYpay PHP SDK
 
 SDK PHP natif pour l'API SPORTYpay - Gestion des entités, clubs, clients, commandes et statistiques.
